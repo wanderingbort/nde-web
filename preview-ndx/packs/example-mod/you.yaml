@@ -1,0 +1,20 @@
+forms:
+  witch:
+    name: "The Witch"
+    art: "🧙"
+    text: "Each turn start: a random survivor is hexed for 2 turns."
+    stats: {hp: 24, atk: 2, fear: 3}
+    targeting: hexedFirst
+    triggers: [{on: turnStart, do: [{status: {to: "enemy:random", status: hexed, turns: 2}}]}]
+signatures:
+  evil_eye:
+    name: "Evil Eye"
+    cost: 2
+    text: "ALL survivors are hexed for 3 turns and take 1 fear."
+    do: [{status: {to: enemies, status: hexed, turns: 3}}, {fear: {to: enemies, amount: 1}}]
+quirks:
+  omen:
+    name: "Omen"
+    text: "+1 fear, −4 max HP. When YOU arrives: all survivors are hexed for 2 turns."
+    mods: {fear: 1, hp: -4}
+    triggers: [{on: onPlay, do: [{status: {to: enemies, status: hexed, turns: 2}}]}]

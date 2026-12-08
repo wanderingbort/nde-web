@@ -1,0 +1,20 @@
+# Example mod: Hexes. Everything here is data. Read docs/ndx/modding.md next to it.
+#
+# Load it after core:   ndx lint packs/core packs/example-mod
+#
+# Ids defined in this pack are namespaced automatically: the status `hexed` below is `example:hexed` in the game.
+# Inside this pack you write the short name; it always means this pack's own thing first, then core's.
+id: example
+name: "Example Mod: Hexes"
+version: "0.1.0"
+engine: 1
+description: A new status, a new trap rule, a survivor, a targeting rule and a YOU form, all data.
+depends: [core]
+load_after: [core]
+files:
+  - tuning.yaml
+  - rules.yaml
+  - cards.yaml
+  - survivors.yaml
+  - you.yaml
+  - skin.yaml

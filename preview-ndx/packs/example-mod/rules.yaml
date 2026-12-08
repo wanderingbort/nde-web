@@ -1,0 +1,48 @@
+# New rules: a status, a trait, a targeting rule. Then changes to core's rules (the `patch:` block).
+
+statuses:
+  # A hexed unit hits softer. The value is the number of turns it lasts (it ticks down at the end of each turn).
+  hexed:
+    attack_damage: {add: -2}      # its attacks do 2 less damage (never below 0), and the status is not used up
+    end_of_turn_tick: true
+
+traits:
+  # Superstitious survivors take half as much again from fear.
+  Superstitious:
+    fear_taken: {mul: 1.5}
+
+targeting:
+  # Prefer a hexed unit; when none is hexed, the most frightened one.
+  hexedFirst: {prefer: "has(it, 'hexed')", fallback: lowestNerve}
+
+patch:
+  kinds:
+    npc:
+      on_killed:
+        # A hexed survivor's death feeds YOU: appended after core's own steps.
+        append:
+          - if: "has(victim, 'hexed')"
+            then:
+              - log: {tone: big, text: "The curse on {victim.name} feeds on the fear. (+{tuning.example_hexDread} Dread)"}
+              - do: {gain_dread: {n: tuning.example_hexDread, source: kill, from: victim}}
+  procedures:
+    disarm_at:
+      do:
+        # A rigged cage cannot be disarmed: it springs on the one who tries. Inserted before core's trap branch.
+        insert_before:
+          match: {if: "fd.kind == 'trap'"}
+          items:
+            - if: "fd.defId == 'rigged_cage'"
+              then:
+                - log: {tone: big, text: "{npc.name} reaches for the {fd.name}... it was rigged!"}
+                - do: {unhide: {unit: fd}}
+                - act:
+                    actor: fd
+                    label: "{fd.name}"
+                    category: trap
+                    target: npc
+                    card: fd.defId
+                    do:
+                      - do: {remove: {unit: fd, why: sprung}}
+                      - do: {run_ops: {actor: fd, target: npc, from: trap}}
+                - stop

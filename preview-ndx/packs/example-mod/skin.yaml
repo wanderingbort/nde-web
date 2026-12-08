@@ -1,0 +1,31 @@
+# Front-end data for the mod's content: art slots and speech. Skin files merge into core's (docs/ndx/modding.md, "Art and speech").
+# Keys are written like everywhere else in the pack: the short id (`hex_doll`) means `example:hex_doll`.
+# A slot may name a picture inside this folder with `image:` (webp, png or jpg, relative path); without one the web build
+# falls back to a core picture of the same key, then to the silhouette in the ink's colour.
+art:
+  hex_curse: {sil: eye, ink: effect}
+  hex_doll: {sil: doll, ink: monster, image: art/hex_doll.webp, focus: [50, 40]}
+  rigged_cage: {sil: jaws, ink: trap}
+  medium: {sil: priest, ink: survivor}
+  witch: {sil: hollow, ink: you}
+
+# Re-skin a core card: patch its slot (the same `patch:` as for cards).
+patch:
+  art:
+    rat_swarm: {image: art/rat_swarm.webp, focus: [50, 70]}
+
+lines:
+  npc_lines:
+    medium:
+      heavy: ["The spirits are not pleased.", "Bound by name and by bone.", "I invoke thee, thee, and thee!"]
+      attack: ["Out of this house!", "Hush now. Or else.", "I did warn you."]
+      prep: ["Hold hands. Nobody let go.", "A candle, quickly.", "The veil is thin tonight."]
+      investigate: ["Something is calling me down there.", "I felt a cold spot. I'll look.", "The spirits say it's fine."]
+      disarm: ["No, no. That one is hungry.", "A cage like that wants feeding.", "Careful. It remembers."]
+      panic: ["They were never supposed to answer!", "It looked back at me!", "I can't hear the spirits anymore!"]
+      escaping: ["The spirits say run!", "I'm leaving. The spirits agree.", "Séance's over!"]
+      stunned: ["The room is... humming...", "Spirits... stop shouting..."]
+  monster_lines:
+    hex_doll: {lines: ["Pretty Mary has a pin.", "You've been very naughty.", "*stitches creak*"], entrance: ["*a small hand taps the glass*"]}
+  you_lines:
+    witch: {lines: ["A little something for your trouble.", "*mutters in an old tongue*", "Hush. The pot is boiling."], signature: ["Look into my eye, dearie.", "Every one of you. Marked."]}

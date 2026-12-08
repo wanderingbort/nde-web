@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "packs": [
+    {
+      "id": "core",
+      "name": "Near Death Experience",
+      "version": "0.1.0",
+      "description": "",
+      "dir": "core",
+      "embedded": true,
+      "depends": [],
+      "files": [
+        "pack.yaml",
+        "tuning.yaml",
+        "rules/statuses.yaml",
+        "rules/traits.yaml",
+        "rules/kinds.yaml",
+        "rules/npc_actions.yaml",
+        "rules/turn.yaml",
+        "rules/targeting.yaml",
+        "rules/economy.yaml",
+        "cards.yaml",
+        "survivors.yaml",
+        "you.yaml",
+        "run.yaml",
+        "skin/art.yaml",
+        "skin/lines.yaml"
+      ],
+      "images": []
+    },
+    {
+      "id": "example",
+      "name": "Example Mod: Hexes",
+      "version": "0.1.0",
+      "description": "A new status, a new trap rule, a survivor, a targeting rule and a YOU form, all data.",
+      "dir": "example-mod",
+      "embedded": false,
+      "depends": [
+        "core"
+      ],
+      "files": [
+        "pack.yaml",
+        "tuning.yaml",
+        "rules.yaml",
+        "cards.yaml",
+        "survivors.yaml",
+        "you.yaml",
+        "skin.yaml"
+      ],
+      "images": [
+        "art/hex_doll.webp",
+        "art/rat_swarm.webp"
+      ]
+    }
+  ]
+}

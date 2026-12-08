@@ -1,0 +1,40 @@
+cards:
+  # An effect card that uses the new status.
+  hex_curse:
+    name: "Hex"
+    kind: effect
+    cost: 1
+    art: "🪬"
+    rarity: common
+    do: [{status: {to: "enemy:strongest", status: hexed, turns: 3}}, {fear: {to: "enemy:strongest", amount: 1}}]
+    text: "The strongest survivor is hexed for 3 turns (−2 attack) and takes 1 fear."
+  # A monster with the new targeting rule and a trigger.
+  hex_doll:
+    name: "Hex Doll"
+    kind: monster
+    cost: 2
+    art: "🧸"
+    rarity: uncommon
+    stats: {hp: 4, atk: 3, fear: 1}
+    targeting: hexedFirst
+    triggers: [{on: onKill, do: [{status: {to: enemies, status: hexed, turns: 2}}]}]
+    text: "Goes for hexed survivors first. On kill: all survivors are hexed for 2 turns."
+  # A trap that disarming sets off (see the `disarm_at` patch in rules.yaml).
+  rigged_cage:
+    name: "Rigged Cage"
+    kind: trap
+    cost: 2
+    art: "⛓️"
+    rarity: uncommon
+    sprung: [{damage: {to: target, amount: 5}}, {fear: {to: target, amount: 2}}, {status: {to: target, status: hexed, turns: 2}}]
+    text: "Springs on whoever finds it, and disarming it springs it too: 5 damage, 2 fear, hexed."
+
+patch:
+  cards:
+    creepy_doll:
+      text: "When revealed: 2 fear to all survivors, and one is hexed."
+      triggers:
+        append: [{on: onReveal, do: [{status: {to: "enemy:random", status: hexed, turns: 2}}]}]
+  # Start every run with a Hex.
+  starting_deck:
+    append: [hex_curse]

@@ -1,0 +1,32 @@
+survivors:
+  medium:
+    name: "Medium"
+    art: "🔮"
+    tier: 2
+    cost: 3
+    stats: {hp: 8, nerve: 8, atk: 1}
+    traits: [Superstitious]
+    targeting: weakest
+    blood: 4
+    action_sets: [standard]     # core's investigate, disarm, flee, cower, flail
+    actions:
+      hexBolt: {name: "Hex bolt", category: heavy, do: [{status: {to: "enemy:strongest", status: hexed, turns: 3}}, {shield: {to: self, amount: 1}}]}
+      scold: {name: "Scold the dark", category: attack, do: [{attack: {to: target}}]}
+      pray: {name: "Pray", category: prep, do: [{nerve: {to: allies, amount: 1}}]}
+    rules:
+      - {use: panic}
+      - {if: "faceDown", do: investigate}
+      - {if: "threat and mood < 0.6", do: hexBolt}
+      - {if: "threat", do: scold}
+      - {if: "allyHurt", do: pray}
+      - {if: "boardEmpty", do: pray}
+    # Caught a monster off guard: hex it, then hit it.
+    on_surprise: [{status: {to: target, status: hexed, turns: 3}}, {attack: {to: target, bonus: 2}}]
+    hints:
+      heavy: ["murmurs a binding", "chalks a sigil on the floor"]
+      prep: ["lights a candle"]
+
+patch:
+  survivors:
+    nerd:
+      traits: {append: [Superstitious]}

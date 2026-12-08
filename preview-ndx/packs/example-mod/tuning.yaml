@@ -1,0 +1,3 @@
+# New tuning keys are not namespaced (expressions read them as `tuning.<key>`), so give them the pack's prefix.
+tuning:
+  example_hexDread: 1   # Dread gained when a hexed survivor dies
