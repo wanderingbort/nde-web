@@ -12,11 +12,14 @@
     <link rel="preload" href="./fonts/Oswald-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/LibreCaslonText-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./fonts/CourierPrime-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <style>html,body{background:#0a0b10}#boot{z-index:1000;color:#d9d0b8;text-align:center;background:radial-gradient(at 50% 42%,#1c1410 0%,#0a0b10 70%);flex-direction:column;justify-content:center;align-items:center;gap:4.5vmin;transition:opacity .3s ease-out;display:flex;position:fixed;inset:0}#boot.gone{opacity:0;pointer-events:none}#boot .b-logo{color:#d9d0b8;letter-spacing:.05em;text-transform:uppercase;-webkit-text-stroke:2px #0a0b10;paint-order:stroke fill;text-shadow:4px -3px #c46a1cd9,-2px 2px #6a1f33cc,0 0 34px #0a0b10;margin:0;font:700 clamp(40px,13vmin,110px)/.88 Oswald,Arial Narrow,Impact,sans-serif;transform:skew(-6deg)rotate(-2.5deg)}#boot .b-logo span{display:block}#boot .b-logo span:last-child{color:#c46a1c;font-size:1.25em}#boot .b-bar{background:#2a2218;width:min(56vw,420px);height:4px;overflow:hidden}#boot .b-bar i{transform-origin:0;width:100%;height:100%;transform:scaleX(var(--p,.02));background:#c9953a;transition:transform .2s linear;display:block}#boot .b-msg{letter-spacing:.08em;color:#8aa2ad;min-height:1.4em;margin:0;font:400 clamp(11px,2.6vmin,15px)/1.4 Courier Prime,Courier New,monospace}#prints-note{z-index:900;pointer-events:none;letter-spacing:.06em;color:#c9953a;align-items:center;gap:8px;font:400 11px/1 Courier Prime,Courier New,monospace;display:none;position:fixed;bottom:10px;left:50%;transform:translate(-50%)}#prints-note.on{display:flex}#prints-note i{background:#2a2218;width:70px;height:2px;display:block}#prints-note i b{transform-origin:0;height:100%;transform:scaleX(var(--p,0));background:#c9953a;display:block}</style>
     <title>Near Death Experience</title>
-    <script type="module" crossorigin src="./assets/index-eZfjYC8O.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DHPiiBLe.css">
+    <script type="module" crossorigin src="./assets/index-DdmqkHdA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWHiNM_G.css">
   </head>
   <body>
+    <div id="boot" role="status" aria-live="polite"><h1 class="b-logo"><span>Near Death</span><span>Experience</span></h1><div class="b-bar"><i></i></div><p class="b-msg">Loading engine</p></div>
+    <div id="prints-note" aria-hidden="true"><span></span><i><b></b></i></div>
     <div id="app"></div>
     <div class="rotate-hint" aria-live="polite"><span class="rot">&#x1F4F1;</span>Turn your phone sideways to play</div>
     <div class="scanlines"></div>
