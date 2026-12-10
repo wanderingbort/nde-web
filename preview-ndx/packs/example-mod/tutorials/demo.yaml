@@ -1,0 +1,26 @@
+tutorials:
+  demo:
+    title: Demo Tutorial
+    blurb: A short example for modders. Stage a mod card, aim a core card, end the turn.
+    order: 90
+    start:
+      screen: battle
+      build: { form: slasher, sig: rampage, quirk: patient, upgrades: {} }
+      battle:
+        deck: [rat_swarm, YOU]
+        hand: [{ card: hex_doll, as: doll }, { card: terrify, as: scare }, { card: lure, as: bait }]
+        spawns: [{ npc: jock, as: jock }, { npc: nerd, as: nerd }]
+        dread: 6
+    rig: { shuffle: keep, mood: 0.99, target: first, choose: first }
+    steps:
+      - say:
+          - "This tutorial ships with the example mod."
+          - { text: "The Hex Doll is a mod card. Play it face up.", at: action }
+        expect: { verb: stage_card, card: doll, face: face_up }
+      - say: [{ text: "Core cards work beside it. Aim Terrify at the Jock.", at: action }]
+        expect: { verb: stage_card, card: scare, target: jock }
+      - say: ["Staged cards can be taken back until you end the turn. Now end it."]
+        expect: { verb: end_turn }
+        rig:
+          - { mood: { unit: nerd, value: 0.1 } }
+      - say: ["That is all a tutorial needs: lines, a move, a result."]

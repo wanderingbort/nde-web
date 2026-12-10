@@ -45,7 +45,8 @@
         "cards.yaml",
         "survivors.yaml",
         "you.yaml",
-        "skin.yaml"
+        "skin.yaml",
+        "tutorials/demo.yaml"
       ],
       "images": [
         "art/hex_doll.webp",
