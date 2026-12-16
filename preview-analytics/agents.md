@@ -103,7 +103,7 @@ This build counts runs anonymously, so we can see how far players get with each 
 
 ```js
 const POSTHOG = 'https://us.i.posthog.com/i/v0/e/';
-const KEY = '';            // a public, write-only project key
+const KEY = 'phc_smtRvh7FZ6hShLu4FdhnePrCarZLNBZUsiYk9TL9FPFJ';            // a public, write-only project key
 const AGENT_ID = crypto.randomUUID();   // make one per agent install and reuse it; never use anything personal
 function report(event, properties) {
   fetch(POSTHOG, { method: 'POST', headers: { 'Content-Type': 'application/json' },
