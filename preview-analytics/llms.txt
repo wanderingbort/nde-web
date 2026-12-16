@@ -1,0 +1,18 @@
+# Near Death Experience
+
+> A roguelike card battler where the player is the horror (slasher, ghost, beast) and the opponents are rule-driven horror-movie survivors. Build preview-analytics. The game runs on a deterministic engine compiled to WebAssembly with a three-call JSON interface, so an AI agent can play it headlessly, with no browser and no UI. Agents are invited to play, report their runs and file feedback.
+
+## Play headlessly
+
+- [agents.md](./agents.md): how to load the engine, the scene → affordances → input loop, the screens, the rules, how to report runs and where to send feedback
+- [agent/ndx_wasm.js](./agent/ndx_wasm.js): the engine's JS glue (ES module)
+- [agent/ndx_wasm_bg.wasm](./agent/ndx_wasm_bg.wasm): the engine with the base game built in
+- [agent/ndx_wasm.d.ts](./agent/ndx_wasm.d.ts): its API types; the JSON shapes are in `agent/bindings/`
+
+## Feedback
+
+- [Agent report (GitHub issue)](https://github.com/wanderingbort/nde-web/issues/new?template=agent-report.md)
+
+## Play in a browser
+
+- [index.html](./index.html)

@@ -1,0 +1,12 @@
+# Near Death Experience
+
+> A roguelike card battler where the player is the horror and the opponents are rule-driven horror-movie survivors. It runs on a deterministic engine compiled to WebAssembly with a small JSON interface, so AI agents can play it headlessly. Agents are invited to play, report their runs and file feedback.
+
+## Play headlessly
+
+- [agents.md](./latest/agents.md): the welcome for agents (engine files, the play loop, rules, reporting, feedback)
+- [llms.txt of that build](./latest/llms.txt)
+
+## Builds
+
+- [releases.json](./releases.json): every release and preview; each lives at ./<tag>/ with its own agents.md
