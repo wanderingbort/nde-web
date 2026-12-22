@@ -1,0 +1,107 @@
+# Restores the core game as it was before the 0.3.0 balance pass (applied on top of the new core).
+patch:
+  procedures:
+    end_turn:
+      do:
+        - emit: {type: phase, phase: effects}
+        - resolve_effects: {}
+        - let: {entering: "filter(entrants, present(it))"}
+        - if: count(entering) > 0
+          then:
+            - log: {tone: sys, text: "— New horrors strike —"}
+            - emit: {type: phase, phase: entrance}
+        - for_each:
+            in: entering
+            as: m
+            do:
+              - monster_act: {to: m}
+        - log: {tone: sys, text: "— The survivors act —"}
+        - emit: {type: phase, phase: npc}
+        - for_each:
+            in: npcs
+            as: who
+            do:
+              - npc_turn: {to: who}
+        - let:
+            monsters: "filter(yours, it.kind == 'monster' and not it.faceDown and not contains(entering, it) and not struck(it))"
+            youUnit: "filter(yours, it.kind == 'you')"
+        - if: count(monsters) + count(youUnit) > 0
+          then:
+            - log: {tone: sys, text: "— Your horrors act —"}
+        - emit: {type: phase, phase: monster}
+        - for_each:
+            in: [monsters, youUnit]
+            as: m
+            do:
+              - monster_act: {to: m}
+        - emit: {type: phase, phase: end}
+        - grow_statuses: {}
+        - tick_statuses: {}
+        - if: battle.turn + 1 >= tuning.dawnTurn
+          then:
+            - log: {tone: big, text: "Dawn breaks. The survivors stumble out into the light."}
+            - add: {counter: escaped, n: count(npcs)}
+            - for_each:
+                in: npcs
+                as: who
+                do:
+                  - emit: {type: remove, unit: who, why: escaped}
+                  - leave_board: {to: who}
+            - check_end: {}
+            - stop
+        - call: {next_turn: {}}
+    begin_turn:
+      do:
+        - emit: {type: phase, phase: start}
+        - advance_turn: {}
+        - if: battle.dreadPerTurn > 0
+          then:
+            - log: {tone: sys, text: "The night deepens (+{battle.dreadPerTurn} Dread)."}
+        - dread: {n: battle.dreadPerTurn, source: turn}
+        - if: battle.turn >= (battle.youJoinsTurn ?? battle.turn + 1)
+          then:
+            - join_held_you: {}
+            - log: {tone: big, text: "Something stirs in the dark… YOU are shuffled into your deck."}
+        - draw: {n: battle.drawPerTurn, source: turn}
+    investigate:
+      do:
+        - random: {from: "filter(yours, it.faceDown)", as: fd}
+        - call: {investigate_at: {npc: npc, fd: fd}}
+    disarm:
+      do:
+        - random: {from: "filter(yours, it.faceDown)", as: fd}
+        - call: {disarm_at: {npc: npc, fd: fd}}
+  kinds:
+    npc:
+      on_killed:
+        - let: {blood: victim.blood, dread: tuning.dreadOnKill}
+        - add: {counter: bloodEarned, n: blood}
+        - add: {counter: kills, n: 1}
+        - log: {tone: big, text: "☠ {victim.name} is dead. (+{blood} Blood, +{dread} Dread)"}
+        - emit: {type: remove, unit: victim, why: dead}
+        - dread: {n: dread, source: kill, from: victim}
+        - if: "killer != null and killer.side == 'npc'"
+          then:
+            - if: count(npcs) > 0
+              then:
+                - log: {tone: big, text: "The others watch in horror."}
+                - for_each:
+                    in: npcs
+                    as: w
+                    do:
+                      - fear: {to: w, side: you, amount: tuning.witnessFear}
+        - if: "blow != null and killer != null and has(killer, 'deranged') and victim.betrayal != null and (blow.excess ?? 0) >= (victim.betrayal ?? 0)"
+          then:
+            - log: {tone: big, text: "BETRAYAL. {killer.name} tears {victim.name} apart."}
+            - dispatch: {to: victim, kind: betrayal, focus: killer, bonus: "victim.blood * tuning.betrayalBloodMult"}
+          else:
+            - if: "blow != null and blow.side == 'you' and victim.overkill != null and (blow.excess ?? 0) >= (victim.overkill ?? 0)"
+              then:
+                - let: {yu: "first(filter(yours, it.kind == 'you'))"}
+                - log: {tone: big, text: "OVERKILL. There is not much left of {victim.name}."}
+                - dispatch: {to: victim, kind: overkill, focus: yu, bonus: "victim.blood * tuning.overkillBloodMult"}
+    monster:
+      on_killed:
+        - log: {tone: npc, text: "{victim.name} is destroyed."}
+        - emit: {type: remove, unit: victim, why: dead}
+        - discard_card: {to: victim}
